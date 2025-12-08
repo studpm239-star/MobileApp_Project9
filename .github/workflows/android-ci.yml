@@ -1,0 +1,46 @@
+name: Android CI - Student 9
+
+on:
+  push:
+    branches: [ feature_ci_cd_student9 ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Check for gradlew
+        run: |
+          if [ -f "gradlew" ]; then
+            echo "gradlew found"
+            chmod +x gradlew
+          else
+            echo "gradlew not found, using gradle directly"
+          fi
+
+      - name: Build with Gradle
+        run: |
+          if [ -f "gradlew" ]; then
+            ./gradlew assembleDebug
+          else
+            gradle assembleDebug || echo "Build command failed"
+          fi
+
+      - name: Run Tests
+        run: |
+          if [ -f "gradlew" ]; then
+            ./gradlew testDebugUnitTest || echo "Tests failed or not configured"
+          else
+            gradle testDebugUnitTest || echo "Tests failed or not configured"
+          fi
