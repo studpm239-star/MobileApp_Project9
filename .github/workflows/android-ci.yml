@@ -1,0 +1,33 @@
+name: Android CI - Student 9
+
+on:
+  push:
+    branches: [ feature_ci_cd_student9 ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4  # Обновили с v3 на v4
+
+      - name: Set up JDK 17  # JDK 11 может быть устаревшим
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Validate Gradle wrapper
+        run: ./gradlew --version
+
+      - name: Build with Gradle
+        run: ./gradlew assembleDebug
+
+      - name: Run Tests
+        run: ./gradlew testDebugUnitTest
