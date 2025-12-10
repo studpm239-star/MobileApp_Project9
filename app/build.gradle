@@ -1,0 +1,8 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.student9.mobileapp'
+    compileSdk 34
+}
